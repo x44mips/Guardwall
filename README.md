@@ -1,57 +1,38 @@
-<img width="1915" height="935" alt="Ekran görüntüsü 2026-07-07 200431" src="https://github.com/user-attachments/assets/d3ab8b7d-e236-41b0-b2b8-2ed2cf30ddf5" />
+
+<img width="1915" height="935" alt="Ekran görüntüsü 2026-07-07 200431" src="https://github.com/user-attachments/assets/ded3f9ad-1645-4e9e-ae91-52630affa320" />
 
 
+GuardWall — Protection Approach & Technologies
+Overview
+GuardWall is a self-hosted protection layer that shields websites against DDoS and automated bot attacks. All traffic passes through a multi-layered inspection before it ever reaches the real server (origin); only legitimate visitors get through. The origin's IP and infrastructure are kept hidden from the outside world.
 
+Protection Approach — Defense in Depth
+GuardWall never relies on a single mechanism; it uses independent, complementary layers. Even if one layer is bypassed, the others remain in effect:
 
+Network-level defense — Excessive and abusive traffic is automatically isolated at a lower level, before it even reaches the application.
+Human/bot distinction — Suspicious traffic is subjected to verification steps that real browsers pass easily but that impose a real cost on automated tools. A verified visitor isn't challenged over and over. Multiple verification tiers are available depending on need (from invisible checks to interactive verification).
+Web Application Firewall (WAF) — Common attack classes such as SQL injection, XSS, path traversal, and command injection are detected and blocked.
+Flexible rule engine — Custom allow/block/challenge policies can be defined based on criteria like country, network, or request patterns.
+Protecting legitimate bots — Search-engine crawlers are recognized through a multi-step, spoofing-resistant verification; they are never blocked, so SEO is unaffected.
+Adaptive behavior — The system tunes its protection strictness based on attack intensity and rapidly takes abusive sources out of play.
+For security reasons, threshold values, the internals of the verification process, and the details of the decision flow are intentionally not disclosed.
 
-🇹🇷 Türkçe
-Geçen gün web sitelerimden birine 6 dakikada 3,88 milyon isteklik bir DDoS geldi. Binlerce IP'lik bir botnet.
-
-Origin sunucum bu saldırıyı hiç görmedi.
-
-Aylardır kendi sitelerimi korumak için sıfırdan bir DDoS/bot koruma sistemi geliştiriyorum: GuardWall — kendi ölçeğimde bir "Cloudflare" gibi düşün. Bu saldırı, planlamadığım ama en iyi test oldu: sentinel katmanı 4.639 saldırgan IP'yi kernel seviyesinde (ipset) otomatik banladı, saldırı kendiliğinden söndü, gerçek sunucuya tek bir istek bile ulaşmadı.
-
-Şimdiye kadar inşa ettiklerim:
-
-⚙️ Edge (OpenResty/Lua): TLS sonlandırma + JS/PoW/CAPTCHA challenge sistemi + HMAC clearance token'ları
-🧱 İmza tabanlı WAF: SQLi / XSS / path traversal / RCE
-🚫 Sentinel: eşik üstü IP'leri L3/L4 kernel'de DROP eden otomatik ban
-🤖 Doğrulanmış botlar: Googlebot/Bingbot vb. UA + resmi IP/rDNS ile teyit → SEO engellenmiyor
-👥 Çok kiracılı panel (FastAPI + Redis + SQLite), rol/limit izolasyonu
-🌍 5 dilli arayüz (TR / EN / 中文 / 日本語 / Русский)
-🔒 Non-root, privilege separation, fail-closed tasarım
-
-Stack: OpenResty · Lua · FastAPI · Redis · SQLite · BIND · systemd · ipset
-
-Bir sistemi gerçekten anlamanın en iyi yolu onu yeniden inşa etmek. Reverse proxy, rate limiting, proof-of-work, TLS, DNS delegasyonu… her katmanda "demek böyle çalışıyormuş" dediğim çok an oldu.
-
-Siz böyle bir korumada olmazsa olmaz ne derdiniz? 👇
-
-#cybersecurity #ddos #websecurity #openresty #python #devops #infrastructure
-
-
-__________________________________________________________________
-🇬🇧 English
-Last week one of my sites took a DDoS: 3.88 million requests in 6 minutes. A botnet of thousands of IPs.
-
-My origin server never saw a single one of them.
-
-For a while now I've been building a DDoS/bot-protection system from scratch to protect my own sites — think a small-scale Cloudflare, called GuardWall. That attack turned into the best test I never planned: the sentinel layer auto-banned 4,639 attacker IPs at the kernel level (ipset), the flood died on its own, and zero requests reached the origin.
-
-What's in it so far:
-
-⚙️ Edge (OpenResty/Lua): TLS termination + JS/PoW/CAPTCHA challenges + HMAC clearance tokens
-🧱 Signature-based WAF: SQLi / XSS / path traversal / RCE
-🚫 Sentinel: kernel-level (L3/L4) auto-ban of over-threshold IPs
-🤖 Verified bots: Googlebot/Bingbot etc. confirmed via UA + official IP/rDNS → SEO never blocked
-👥 Multi-tenant panel (FastAPI + Redis + SQLite) with role/limit isolation
-🌍 UI in 5 languages (EN / TR / 中文 / 日本語 / Русский)
-🔒 Non-root, privilege separation, fail-closed by design
-
-Stack: OpenResty · Lua · FastAPI · Redis · SQLite · BIND · systemd · ipset
-
-Nothing teaches you a system like rebuilding it. Reverse proxies, rate limiting, proof-of-work, TLS, DNS delegation — so many "oh, that's how it works" moments.
-
-What would you consider a must-have in a setup like this? 👇
-
-#cybersecurity #ddos #websecurity #openresty #python #devops
+Security & Resilience
+The management panel runs with least privilege; privileged operations are tightly constrained.
+Even if a component fails, the system stays on the safe side — it never falls back to an unprotected state.
+Multi-tenant by design: each account sees and manages only its own resources.
+Includes automatic HTTPS, an audit log, backup/restore, and live monitoring.
+Languages & Technologies
+Layer	Technology
+Edge / reverse proxy	OpenResty (nginx) + Lua
+Management panel & API	Python — FastAPI
+Persistent storage	SQLite
+Real-time config sync	Redis
+Authoritative DNS	BIND9
+Network-level blocking	ipset / iptables
+Service management	systemd
+Client-side verification	JavaScript
+UI (multi-language)	HTML / CSS / Jinja2
+Automation & setup	Bash
+Automatic SSL	Let's Encrypt
+Stack: OpenResty · Lua · Python (FastAPI) · Redis · SQLite · BIND · systemd · ipset · JavaScript · Jinja2 · Bash
